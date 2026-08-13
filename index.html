@@ -27,9 +27,8 @@
             content: '';
             position: fixed;
             inset: 0;
-            background: 
-                radial-gradient(ellipse at 20% 50%, rgba(200, 200, 210, 0.15) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 20%, rgba(180, 180, 190, 0.10) 0%, transparent 50%);
+            background: radial-gradient(ellipse at 20% 50%, rgba(200, 200, 210, 0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 20%, rgba(180, 180, 190, 0.10) 0%, transparent 50%);
             z-index: 0;
             pointer-events: none;
         }
@@ -43,30 +42,9 @@
             animation: orbFloat 20s ease-in-out infinite alternate;
         }
 
-        .orb-1 {
-            width: 500px;
-            height: 500px;
-            background: rgba(180, 180, 190, 0.08);
-            top: -150px;
-            right: -150px;
-        }
-        .orb-2 {
-            width: 400px;
-            height: 400px;
-            background: rgba(160, 160, 170, 0.06);
-            bottom: -100px;
-            left: -100px;
-            animation-delay: -7s;
-        }
-        .orb-3 {
-            width: 300px;
-            height: 300px;
-            background: rgba(140, 140, 150, 0.05);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation-delay: -14s;
-        }
+        .orb-1 { width: 500px; height: 500px; background: rgba(180, 180, 190, 0.08); top: -150px; right: -150px; }
+        .orb-2 { width: 400px; height: 400px; background: rgba(160, 160, 170, 0.06); bottom: -100px; left: -100px; animation-delay: -7s; }
+        .orb-3 { width: 300px; height: 300px; background: rgba(140, 140, 150, 0.05); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -14s; }
 
         @keyframes orbFloat {
             0% { transform: translate(0, 0) scale(1); }
@@ -85,6 +63,7 @@
             z-index: 1;
         }
 
+        /* ===== GLASS CARD ===== */
         .glass-card {
             background: rgba(255, 255, 255, 0.70);
             backdrop-filter: blur(30px) saturate(180%);
@@ -120,6 +99,7 @@
             box-shadow: 0 24px 80px rgba(0, 0, 0, 0.06);
         }
 
+        /* ===== HEADER ===== */
         .brand {
             display: flex;
             align-items: center;
@@ -140,7 +120,6 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            filter: drop-shadow(0 0 20px rgba(0,0,0,0.05));
         }
 
         .brand h1 {
@@ -150,10 +129,7 @@
             letter-spacing: -0.5px;
         }
 
-        .brand h1 .dot {
-            color: #666;
-            -webkit-text-fill-color: #666;
-        }
+        .brand h1 .dot { color: #666; -webkit-text-fill-color: #666; }
 
         .brand-right {
             display: flex;
@@ -175,23 +151,9 @@
             gap: 12px;
         }
 
-        .limit-badge i {
-            color: #555;
-            font-size: 16px;
-        }
-
-        .limit-badge .limit-num {
-            color: #1a1a1f;
-            font-weight: 700;
-            font-size: 18px;
-            min-width: 24px;
-            text-align: center;
-        }
-
-        .limit-badge .limit-total {
-            color: #777;
-            font-weight: 400;
-        }
+        .limit-badge i { color: #555; font-size: 16px; }
+        .limit-badge .limit-num { color: #1a1a1f; font-weight: 700; font-size: 18px; min-width: 24px; text-align: center; }
+        .limit-badge .limit-total { color: #777; font-weight: 400; }
 
         .subhead {
             color: #666;
@@ -203,10 +165,7 @@
             flex-wrap: wrap;
         }
 
-        .subhead i {
-            color: #555;
-        }
-
+        .subhead i { color: #555; }
         .subhead .badge-new {
             background: rgba(0, 0, 0, 0.04);
             color: #444;
@@ -217,29 +176,183 @@
             border: 1px solid rgba(0,0,0,0.04);
         }
 
-        .upload-section {
+        /* ===== TATA LETAK SILSILAH (TREE) ===== */
+        .tree-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Root node */
+        .tree-root {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .tree-root .node-card {
+            background: rgba(255, 255, 255, 0.80);
+            border-radius: 28px;
+            padding: 24px 40px;
+            border: 1px solid rgba(160, 160, 170, 0.20);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.04);
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .tree-root .node-card .node-icon {
+            font-size: 32px;
+            color: #444;
+            margin-bottom: 4px;
+        }
+
+        .tree-root .node-card .node-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1f;
+        }
+
+        .tree-root .node-card .node-sub {
+            font-size: 13px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        /* Garis penghubung vertikal */
+        .tree-connector {
+            display: flex;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .tree-connector .line {
+            width: 2px;
+            height: 30px;
+            background: rgba(160, 160, 170, 0.30);
+            position: relative;
+        }
+
+        .tree-connector .line::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(160, 160, 170, 0.30);
+        }
+
+        /* Branch (cabang) */
+        .tree-branch {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 28px;
-            margin-top: 4px;
         }
 
         @media (max-width: 820px) {
-            .upload-section {
+            .tree-branch {
                 grid-template-columns: 1fr;
                 gap: 20px;
             }
         }
 
+        .tree-branch .branch-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .branch-col .branch-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #888;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        /* Node anak (child) */
+        .node-child {
+            background: rgba(255, 255, 255, 0.60);
+            border-radius: 24px;
+            padding: 20px 24px;
+            border: 1px solid rgba(200, 200, 210, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .node-child::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 16px;
+            background: rgba(160, 160, 170, 0.20);
+        }
+
+        .node-child:hover {
+            border-color: rgba(160, 160, 170, 0.30);
+            background: rgba(255, 255, 255, 0.80);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        }
+
+        .node-child .child-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .node-child .child-header i {
+            font-size: 20px;
+            color: #555;
+            width: 28px;
+            text-align: center;
+        }
+
+        .node-child .child-header .child-title {
+            font-weight: 600;
+            color: #1a1a1f;
+            font-size: 15px;
+        }
+
+        .node-child .child-header .child-badge {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 12px;
+            border-radius: 40px;
+            background: rgba(200, 200, 210, 0.15);
+            color: #555;
+        }
+
+        .node-child .child-body {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .node-child .child-body .value-highlight {
+            color: #1a1a1f;
+            font-weight: 600;
+        }
+
+        /* ===== DROPZONE ===== */
         .dropzone {
             border: 2px dashed rgba(160, 160, 170, 0.25);
             border-radius: 28px;
-            padding: 40px 24px;
+            padding: 32px 20px;
             text-align: center;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             background: rgba(255, 255, 255, 0.40);
-            min-height: 280px;
+            min-height: 200px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -250,7 +363,6 @@
             border-color: rgba(120, 120, 130, 0.40);
             background: rgba(255, 255, 255, 0.60);
             transform: translateY(-2px);
-            box-shadow: 0 0 40px rgba(0,0,0,0.02);
         }
 
         .dropzone.dragover {
@@ -259,41 +371,18 @@
             transform: scale(1.01);
         }
 
-        .dropzone .icon-wrap {
-            font-size: 52px;
-            color: #555;
-            display: block;
-            margin-bottom: 8px;
-            transition: transform 0.4s ease;
-        }
-
-        .dropzone:hover .icon-wrap {
-            transform: scale(1.05) rotate(-3deg);
-        }
-
-        .dropzone .main-text {
-            color: #1a1a1f;
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .dropzone .sub-text {
-            color: #666;
-            font-size: 14px;
-            font-weight: 400;
-            margin-top: 2px;
-        }
-
+        .dropzone .icon-wrap { font-size: 42px; color: #555; display: block; margin-bottom: 6px; }
+        .dropzone .main-text { color: #1a1a1f; font-size: 16px; font-weight: 600; }
+        .dropzone .sub-text { color: #666; font-size: 13px; font-weight: 400; margin-top: 2px; }
         .dropzone .file-types {
             color: #777;
-            font-size: 12px;
-            margin-top: 8px;
+            font-size: 11px;
+            margin-top: 6px;
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             justify-content: center;
         }
-
         .dropzone .file-types span {
             background: rgba(200, 200, 210, 0.15);
             padding: 2px 12px;
@@ -303,20 +392,20 @@
         }
 
         .btn-browse {
-            margin-top: 18px;
+            margin-top: 14px;
             background: linear-gradient(135deg, #444, #222);
             border: none;
-            padding: 14px 38px;
+            padding: 12px 32px;
             border-radius: 60px;
             color: #fff;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14px;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             font-family: 'Inter', sans-serif;
         }
 
@@ -325,16 +414,10 @@
             box-shadow: 0 12px 48px rgba(0, 0, 0, 0.10);
         }
 
-        .btn-browse:active {
-            transform: scale(0.97);
-        }
-
-        #fileInput {
-            display: none;
-        }
+        #fileInput { display: none; }
 
         .preview-wrap {
-            margin-top: 20px;
+            margin-top: 16px;
             display: none;
             animation: fadeSlideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
@@ -346,64 +429,74 @@
 
         .preview-box {
             background: rgba(200, 200, 210, 0.10);
-            border-radius: 24px;
-            padding: 16px;
+            border-radius: 20px;
+            padding: 14px;
             border: 1px solid rgba(200, 200, 210, 0.15);
         }
 
-        .preview-box img,
-        .preview-box video {
+        .preview-box img, .preview-box video {
             width: 100%;
-            max-height: 200px;
+            max-height: 180px;
             object-fit: contain;
-            border-radius: 18px;
+            border-radius: 14px;
             background: rgba(0, 0, 0, 0.03);
-        }
-
-        .preview-box video {
-            max-height: 250px;
         }
 
         .file-meta {
             display: flex;
             justify-content: space-between;
-            margin-top: 12px;
+            margin-top: 10px;
             color: #444;
-            font-size: 13px;
+            font-size: 12px;
         }
 
-        .file-meta .size {
-            color: #666;
-        }
-
+        .file-meta .size { color: #666; }
         .file-meta .file-type-badge {
             background: rgba(200, 200, 210, 0.15);
-            padding: 2px 14px;
+            padding: 2px 12px;
             border-radius: 60px;
             color: #444;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             border: 1px solid rgba(200, 200, 210, 0.10);
         }
 
+        .btn-upload {
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px;
+            background: linear-gradient(135deg, #2d2d32, #1a1a1f);
+            border: none;
+            border-radius: 60px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-upload:hover { transform: translateY(-3px); box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12); }
+        .btn-upload:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
         .loading-bar-wrap {
-            margin-top: 16px;
+            margin-top: 14px;
             display: none;
             width: 100%;
         }
 
-        .loading-bar-wrap.active {
-            display: block;
-            animation: fadeSlideUp 0.3s ease;
-        }
+        .loading-bar-wrap.active { display: block; animation: fadeSlideUp 0.3s ease; }
 
         .loading-bar-bg {
             width: 100%;
-            height: 6px;
+            height: 5px;
             background: rgba(200, 200, 210, 0.20);
             border-radius: 20px;
             overflow: hidden;
-            position: relative;
         }
 
         .loading-bar-fill {
@@ -414,8 +507,6 @@
             border-radius: 20px;
             animation: shimmerBar 2s ease-in-out infinite;
             transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            position: relative;
-            z-index: 1;
         }
 
         @keyframes shimmerBar {
@@ -423,102 +514,43 @@
             100% { background-position: 300% 0; }
         }
 
-        .loading-text {
-            color: #666;
-            font-size: 13px;
-            margin-top: 8px;
-            text-align: center;
-        }
-
-        .btn-upload {
-            width: 100%;
-            margin-top: 16px;
-            padding: 16px;
-            background: linear-gradient(135deg, #2d2d32, #1a1a1f);
-            border: none;
-            border-radius: 60px;
-            color: #fff;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            font-family: 'Inter', sans-serif;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-        }
-
-        .btn-upload:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
-        }
-
-        .btn-upload:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
+        .loading-text { color: #666; font-size: 12px; margin-top: 6px; text-align: center; }
 
         .status-bar {
-            margin-top: 14px;
-            padding: 12px 20px;
+            margin-top: 12px;
+            padding: 10px 18px;
             border-radius: 60px;
             text-align: center;
             display: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             animation: fadeSlideUp 0.3s ease;
         }
 
-        .status-bar.loading {
-            display: block;
-            background: rgba(200, 200, 210, 0.15);
-            color: #444;
-            border: 1px solid rgba(200, 200, 210, 0.15);
-        }
-
-        .status-bar.success {
-            display: block;
-            background: rgba(0, 0, 0, 0.04);
-            color: #1a1a1f;
-            border: 1px solid rgba(0, 0, 0, 0.04);
-        }
-
-        .status-bar.error {
-            display: block;
-            background: rgba(200, 0, 0, 0.04);
-            color: #b33;
-            border: 1px solid rgba(200, 0, 0, 0.04);
-        }
+        .status-bar.loading { display: block; background: rgba(200, 200, 210, 0.15); color: #444; border: 1px solid rgba(200, 200, 210, 0.15); }
+        .status-bar.success { display: block; background: rgba(0, 0, 0, 0.04); color: #1a1a1f; border: 1px solid rgba(0, 0, 0, 0.04); }
+        .status-bar.error { display: block; background: rgba(200, 0, 0, 0.04); color: #b33; border: 1px solid rgba(200, 0, 0, 0.04); }
 
         .result-wrap {
-            margin-top: 18px;
+            margin-top: 16px;
             display: none;
             animation: fadeSlideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
         .result-card {
             background: rgba(200, 200, 210, 0.10);
-            border-radius: 24px;
-            padding: 20px 24px;
+            border-radius: 20px;
+            padding: 16px 20px;
             border: 1px solid rgba(200, 200, 210, 0.15);
             border-left: 4px solid #888;
         }
 
-        .result-label {
-            color: #666;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 600;
-        }
+        .result-label { color: #666; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
 
         .result-link-row {
             display: flex;
-            gap: 12px;
-            margin-top: 8px;
+            gap: 10px;
+            margin-top: 6px;
         }
 
         .result-link-row input {
@@ -526,415 +558,278 @@
             background: rgba(0, 0, 0, 0.02);
             border: 1px solid rgba(200, 200, 210, 0.20);
             border-radius: 40px;
-            padding: 14px 20px;
+            padding: 12px 18px;
             color: #1a1a1f;
-            font-size: 14px;
+            font-size: 13px;
             font-family: 'Inter', monospace;
             outline: none;
             transition: border 0.3s ease;
         }
 
-        .result-link-row input:focus {
-            border-color: #888;
-        }
+        .result-link-row input:focus { border-color: #888; }
 
         .btn-copy {
             background: rgba(200, 200, 210, 0.10);
             border: 1px solid rgba(200, 200, 210, 0.15);
             border-radius: 40px;
-            padding: 12px 24px;
+            padding: 10px 20px;
             color: #1a1a1f;
             cursor: pointer;
             transition: all 0.3s ease;
             white-space: nowrap;
             font-family: 'Inter', sans-serif;
             font-weight: 500;
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        .btn-copy:hover {
-            background: rgba(200, 200, 210, 0.20);
-            border-color: rgba(160, 160, 170, 0.25);
-        }
-
-        .btn-copy.copied {
-            background: #2d2d32;
-            border-color: #2d2d32;
-            color: #fff;
-        }
+        .btn-copy:hover { background: rgba(200, 200, 210, 0.20); }
+        .btn-copy.copied { background: #2d2d32; border-color: #2d2d32; color: #fff; }
 
         .result-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px 24px;
-            margin-top: 12px;
+            gap: 12px 20px;
+            margin-top: 10px;
             color: #666;
-            font-size: 13px;
+            font-size: 12px;
         }
 
-        .result-meta i {
-            color: #555;
-            width: 18px;
-        }
-
+        .result-meta i { color: #555; width: 16px; }
         .result-meta .mime-badge {
             background: rgba(200, 200, 210, 0.10);
-            padding: 2px 16px;
+            padding: 2px 14px;
             border-radius: 60px;
             color: #444;
-            font-size: 12px;
+            font-size: 11px;
             border: 1px solid rgba(200, 200, 210, 0.10);
         }
 
-        .info-panel {
+        .history-panel {
             background: rgba(200, 200, 210, 0.06);
-            border-radius: 24px;
-            padding: 24px 24px;
+            border-radius: 20px;
+            padding: 16px 20px;
             border: 1px solid rgba(200, 200, 210, 0.08);
+            margin-top: 14px;
             transition: all 0.3s ease;
         }
 
-        .info-panel:hover {
-            border-color: rgba(160, 160, 170, 0.15);
+        .history-panel:hover { border-color: rgba(160, 160, 170, 0.15); }
+
+        .history-panel .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
         }
 
-        .info-panel .label {
-            color: #666;
+        .history-panel .history-header h4 {
+            color: #1a1a1f;
             font-size: 13px;
-            font-weight: 400;
-            margin-bottom: 6px;
+            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .info-panel .label i {
-            color: #555;
-        }
+        .history-panel .history-header h4 i { color: #555; }
 
-        .info-panel .value {
-            color: #1a1a1f;
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        .info-panel .sub {
-            color: #666;
-            font-size: 12px;
-            margin-top: 6px;
-        }
-
-        .info-panel .btn-follow-small {
+        .history-panel .history-header .clear-history {
             background: transparent;
             border: none;
-            color: #444;
+            color: #666;
+            font-size: 11px;
             cursor: pointer;
-            font-weight: 600;
-            font-family: 'Inter', sans-serif;
-            padding: 0;
             transition: all 0.3s ease;
-            font-size: inherit;
+            padding: 4px 12px;
+            border-radius: 20px;
         }
 
-        .info-panel .btn-follow-small:hover {
-            color: #000;
-            text-decoration: underline;
+        .history-panel .history-header .clear-history:hover { color: #b33; background: rgba(200, 0, 0, 0.04); }
+
+        .history-list {
+            max-height: 150px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        .info-panel.highlight {
-            border-color: rgba(160, 160, 170, 0.20);
-            background: rgba(200, 200, 210, 0.08);
+        .history-list::-webkit-scrollbar { width: 3px; }
+        .history-list::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.30);
+            border-radius: 10px;
+            font-size: 12px;
+            color: #444;
+            border: 1px solid rgba(200, 200, 210, 0.06);
+            transition: all 0.2s ease;
         }
 
-        .stats-section {
-            margin-top: 4px;
+        .history-item:hover { background: rgba(255, 255, 255, 0.60); }
+        .history-item .h-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px; }
+        .history-item .h-time { color: #666; font-size: 10px; white-space: nowrap; }
+        .history-item .h-link { color: #444; text-decoration: none; font-size: 11px; margin-left: 10px; transition: all 0.2s ease; }
+        .history-item .h-link:hover { color: #000; }
+
+        .history-empty { color: #666; font-size: 12px; text-align: center; padding: 12px 0; }
+
+        /* ===== STATS ===== */
+        .stats-section { margin-top: 4px; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
         }
 
-        .stats-section .section-title {
+        .stat-item {
+            background: rgba(255, 255, 255, 0.40);
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid rgba(200, 200, 210, 0.10);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover { border-color: rgba(160, 160, 170, 0.20); transform: translateY(-2px); }
+        .stat-item .number { font-size: 26px; font-weight: 700; color: #1a1a1f; letter-spacing: -0.5px; }
+        .stat-item .label { color: #666; font-size: 12px; font-weight: 400; margin-top: 2px; }
+        .stat-item.highlight .number { background: linear-gradient(135deg, #444, #222); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .stat-item .trend { font-size: 10px; font-weight: 600; margin-top: 2px; display: inline-block; padding: 1px 10px; border-radius: 60px; }
+        .stat-item .trend.up { color: #2d7a4a; background: rgba(0, 0, 0, 0.03); }
+        .stat-item .trend.down { color: #b33; background: rgba(200, 0, 0, 0.03); }
+
+        .section-title {
             color: #1a1a1f;
             font-weight: 700;
-            font-size: 22px;
-            margin-bottom: 20px;
-            letter-spacing: -0.3px;
+            font-size: 20px;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
-        .stats-section .section-title i {
-            color: #555;
-            font-size: 24px;
-        }
-
-        .stats-section .section-title .badge-live {
-            font-size: 11px;
+        .section-title i { color: #555; font-size: 22px; }
+        .section-title .badge-live {
+            font-size: 10px;
             font-weight: 600;
             color: #444;
             background: rgba(200, 200, 210, 0.15);
-            padding: 4px 14px;
+            padding: 3px 12px;
             border-radius: 60px;
             border: 1px solid rgba(200, 200, 210, 0.10);
             letter-spacing: 0.5px;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .stat-item {
-            background: rgba(255, 255, 255, 0.40);
-            border-radius: 24px;
-            padding: 20px 22px;
-            border: 1px solid rgba(200, 200, 210, 0.10);
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .stat-item:hover {
-            border-color: rgba(160, 160, 170, 0.20);
-            transform: translateY(-2px);
-            box-shadow: 0 0 40px rgba(0,0,0,0.02);
-        }
-
-        .stat-item .number {
-            font-size: 30px;
-            font-weight: 700;
-            color: #1a1a1f;
-            letter-spacing: -0.5px;
-        }
-
-        .stat-item .label {
-            color: #666;
-            font-size: 13px;
-            font-weight: 400;
-            margin-top: 4px;
-        }
-
-        .stat-item.highlight .number {
-            background: linear-gradient(135deg, #444, #222);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-item .trend {
-            font-size: 11px;
-            font-weight: 600;
-            margin-top: 4px;
-            display: inline-block;
-            padding: 2px 12px;
-            border-radius: 60px;
-        }
-
-        .stat-item .trend.up {
-            color: #2d7a4a;
-            background: rgba(0, 0, 0, 0.03);
-        }
-
-        .stat-item .trend.down {
-            color: #b33;
-            background: rgba(200, 0, 0, 0.03);
-        }
-
-        .period-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 14px;
-            margin-bottom: 24px;
-        }
-
-        .period-item {
-            background: rgba(255, 255, 255, 0.40);
-            border-radius: 20px;
-            padding: 16px 20px;
-            border: 1px solid rgba(200, 200, 210, 0.10);
-            transition: all 0.3s ease;
-        }
-
-        .period-item:hover {
-            border-color: rgba(160, 160, 170, 0.15);
-        }
-
-        .period-item .period-label {
-            color: #666;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-weight: 600;
-        }
-
-        .period-item .period-files {
-            color: #1a1a1f;
-            font-size: 22px;
-            font-weight: 700;
-            margin-top: 2px;
-        }
-
-        .period-item .period-size {
-            color: #666;
-            font-size: 13px;
-            font-weight: 400;
-        }
-
         .sub-section-title {
             color: #666;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .sub-section-title i {
-            color: #555;
-        }
-
-        .types-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .type-item {
-            background: rgba(255, 255, 255, 0.40);
-            border-radius: 18px;
-            padding: 16px 20px;
-            border: 1px solid rgba(200, 200, 210, 0.10);
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            transition: all 0.3s ease;
-        }
-
-        .type-item:hover {
-            border-color: rgba(160, 160, 170, 0.15);
-        }
-
-        .type-item .type-icon {
-            font-size: 24px;
-            color: #555;
-            width: 40px;
-            text-align: center;
-        }
-
-        .type-item .type-info {
-            flex: 1;
-        }
-
-        .type-item .type-name {
-            color: #1a1a1f;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .type-item .type-meta {
-            color: #666;
-            font-size: 12px;
-            font-weight: 400;
-        }
-
-        .type-item .type-size {
-            color: #444;
-            font-weight: 700;
-            font-size: 14px;
-        }
-
-        .detail-types {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .detail-item {
-            background: rgba(255, 255, 255, 0.40);
-            border-radius: 18px;
-            padding: 16px 20px;
-            border: 1px solid rgba(200, 200, 210, 0.10);
-            transition: all 0.3s ease;
-        }
-
-        .detail-item:hover {
-            border-color: rgba(160, 160, 170, 0.15);
-        }
-
-        .detail-item .d-name {
-            color: #1a1a1f;
-            font-weight: 600;
-            font-size: 14px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .detail-item .d-name i {
-            color: #555;
+        .sub-section-title i { color: #555; }
+
+        .period-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
         }
 
-        .detail-item .d-count {
-            color: #666;
-            font-size: 13px;
-            font-weight: 400;
+        .period-item {
+            background: rgba(255, 255, 255, 0.40);
+            border-radius: 18px;
+            padding: 14px 16px;
+            border: 1px solid rgba(200, 200, 210, 0.10);
+            transition: all 0.3s ease;
         }
 
-        .detail-item .d-size {
-            color: #444;
-            font-size: 13px;
-            font-weight: 500;
+        .period-item:hover { border-color: rgba(160, 160, 170, 0.15); }
+        .period-item .period-label { color: #666; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
+        .period-item .period-files { color: #1a1a1f; font-size: 20px; font-weight: 700; margin-top: 2px; }
+        .period-item .period-size { color: #666; font-size: 12px; font-weight: 400; }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
-        .detail-item .d-last {
-            color: #777;
-            font-size: 11px;
-            font-weight: 400;
-            margin-top: 2px;
+        .type-item {
+            background: rgba(255, 255, 255, 0.40);
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid rgba(200, 200, 210, 0.10);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s ease;
         }
+
+        .type-item:hover { border-color: rgba(160, 160, 170, 0.15); }
+        .type-item .type-icon { font-size: 20px; color: #555; width: 34px; text-align: center; }
+        .type-item .type-info { flex: 1; }
+        .type-item .type-name { color: #1a1a1f; font-weight: 600; font-size: 13px; }
+        .type-item .type-meta { color: #666; font-size: 11px; font-weight: 400; }
+        .type-item .type-size { color: #444; font-weight: 700; font-size: 13px; }
+
+        .detail-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            background: rgba(255, 255, 255, 0.40);
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid rgba(200, 200, 210, 0.10);
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover { border-color: rgba(160, 160, 170, 0.15); }
+        .detail-item .d-name { color: #1a1a1f; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+        .detail-item .d-name i { color: #555; }
+        .detail-item .d-count { color: #666; font-size: 12px; font-weight: 400; }
+        .detail-item .d-size { color: #444; font-size: 12px; font-weight: 500; }
+        .detail-item .d-last { color: #777; font-size: 10px; font-weight: 400; margin-top: 2px; }
 
         .activity-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
         }
 
         .activity-item {
             background: rgba(255, 255, 255, 0.40);
-            border-radius: 18px;
-            padding: 16px 20px;
+            border-radius: 16px;
+            padding: 14px 16px;
             border: 1px solid rgba(200, 200, 210, 0.10);
         }
 
-        .activity-item .act-label {
-            color: #666;
-            font-size: 12px;
-            font-weight: 400;
-        }
-
-        .activity-item .act-value {
-            color: #1a1a1f;
-            font-size: 16px;
-            font-weight: 600;
-            margin-top: 2px;
-        }
-
-        .activity-item .act-value.success {
-            color: #2d7a4a;
-        }
-
-        .activity-item .act-value.error {
-            color: #b33;
-        }
+        .activity-item .act-label { color: #666; font-size: 11px; font-weight: 400; }
+        .activity-item .act-value { color: #1a1a1f; font-size: 15px; font-weight: 600; margin-top: 2px; }
+        .activity-item .act-value.success { color: #2d7a4a; }
+        .activity-item .act-value.error { color: #b33; }
 
         .stats-update {
             color: #666;
-            font-size: 12px;
+            font-size: 11px;
             text-align: right;
             display: flex;
             justify-content: flex-end;
@@ -944,8 +839,8 @@
         }
 
         .stats-update .pulse-dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: #2d7a4a;
             display: inline-block;
@@ -957,6 +852,37 @@
             50% { opacity: 0.4; transform: scale(0.8); }
         }
 
+        .owner-contact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(200, 200, 210, 0.08);
+            padding: 6px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(200, 200, 210, 0.10);
+            transition: all 0.3s ease;
+        }
+
+        .owner-contact:hover { background: rgba(200, 200, 210, 0.15); }
+        .owner-contact a { color: #444; text-decoration: none; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+        .owner-contact a:hover { color: #000; }
+        .owner-contact a i { color: #555; font-size: 13px; }
+
+        .btn-follow-small {
+            background: transparent;
+            border: none;
+            color: #444;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            padding: 0;
+            transition: all 0.3s ease;
+            font-size: inherit;
+        }
+
+        .btn-follow-small:hover { color: #000; text-decoration: underline; }
+
+        /* ===== MODAL ===== */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -971,21 +897,16 @@
             animation: fadeIn 0.3s ease;
         }
 
-        @keyframes fadeIn {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
-        }
+        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
 
-        .modal-overlay.active {
-            display: flex;
-        }
+        .modal-overlay.active { display: flex; }
 
         .modal-box {
-            max-width: 420px;
+            max-width: 400px;
             width: 100%;
             background: #fff;
-            border-radius: 48px;
-            padding: 40px 32px;
+            border-radius: 40px;
+            padding: 36px 28px;
             border: 1px solid rgba(200, 200, 210, 0.20);
             text-align: center;
             animation: modalPop 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -998,7 +919,7 @@
         }
 
         .modal-box .icon-big {
-            font-size: 56px;
+            font-size: 48px;
             background: linear-gradient(145deg, #444, #222);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -1007,284 +928,99 @@
             margin-bottom: 4px;
         }
 
-        .modal-box h2 {
-            color: #1a1a1f;
-            font-size: 24px;
-            margin: 6px 0 8px;
-            font-weight: 700;
-        }
-
-        .modal-box p {
-            color: #444;
-            font-size: 15px;
-            line-height: 1.7;
-            margin-bottom: 24px;
-        }
+        .modal-box h2 { color: #1a1a1f; font-size: 22px; margin: 6px 0 8px; font-weight: 700; }
+        .modal-box p { color: #444; font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
 
         .modal-box .btn-follow {
             background: linear-gradient(135deg, #2d2d32, #1a1a1f);
             border: none;
-            padding: 16px 32px;
+            padding: 14px 28px;
             border-radius: 60px;
             color: #fff;
             font-weight: 600;
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
             transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             font-family: 'Inter', sans-serif;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
         }
 
-        .modal-box .btn-follow:hover {
-            transform: scale(1.02);
-            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.10);
-        }
-
-        .modal-box .btn-follow i {
-            font-size: 22px;
-            color: #fff;
-        }
-
-        .modal-box .bonus-info {
-            color: #2d7a4a;
-            font-size: 14px;
-            font-weight: 500;
-            margin-top: 12px;
-        }
+        .modal-box .btn-follow:hover { transform: scale(1.02); box-shadow: 0 12px 48px rgba(0, 0, 0, 0.10); }
+        .modal-box .btn-follow i { font-size: 20px; color: #fff; }
+        .modal-box .bonus-info { color: #2d7a4a; font-size: 13px; font-weight: 500; margin-top: 10px; }
 
         .modal-box .btn-close-modal {
-            margin-top: 16px;
+            margin-top: 14px;
             background: transparent;
             border: none;
             color: #666;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
-            padding: 8px 20px;
+            padding: 6px 18px;
             font-family: 'Inter', sans-serif;
             transition: all 0.3s ease;
             border-radius: 40px;
         }
 
-        .modal-box .btn-close-modal:hover {
-            color: #1a1a1f;
-            background: rgba(200, 200, 210, 0.10);
-        }
-
-        .owner-contact {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(200, 200, 210, 0.08);
-            padding: 8px 18px;
-            border-radius: 60px;
-            border: 1px solid rgba(200, 200, 210, 0.10);
-            transition: all 0.3s ease;
-        }
-
-        .owner-contact:hover {
-            background: rgba(200, 200, 210, 0.15);
-        }
-
-        .owner-contact a {
-            color: #444;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.3s ease;
-        }
-
-        .owner-contact a:hover {
-            color: #000;
-        }
-
-        .owner-contact a i {
-            color: #555;
-            font-size: 14px;
-        }
-
-        .history-panel {
-            background: rgba(200, 200, 210, 0.06);
-            border-radius: 24px;
-            padding: 20px 24px;
-            border: 1px solid rgba(200, 200, 210, 0.08);
-            margin-top: 16px;
-            transition: all 0.3s ease;
-        }
-
-        .history-panel:hover {
-            border-color: rgba(160, 160, 170, 0.15);
-        }
-
-        .history-panel .history-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .history-panel .history-header h4 {
-            color: #1a1a1f;
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .history-panel .history-header h4 i {
-            color: #555;
-        }
-
-        .history-panel .history-header .clear-history {
-            background: transparent;
-            border: none;
-            color: #666;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            padding: 4px 12px;
-            border-radius: 20px;
-        }
-
-        .history-panel .history-header .clear-history:hover {
-            color: #b33;
-            background: rgba(200, 0, 0, 0.04);
-        }
-
-        .history-list {
-            max-height: 200px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .history-list::-webkit-scrollbar {
-            width: 3px;
-        }
-        .history-list::-webkit-scrollbar-thumb {
-            background: #888;
-            border-radius: 10px;
-        }
-
-        .history-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 12px;
-            background: rgba(255, 255, 255, 0.30);
-            border-radius: 12px;
-            font-size: 13px;
-            color: #444;
-            border: 1px solid rgba(200, 200, 210, 0.06);
-            transition: all 0.2s ease;
-        }
-
-        .history-item:hover {
-            background: rgba(255, 255, 255, 0.60);
-        }
-
-        .history-item .h-name {
-            flex: 1;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            margin-right: 12px;
-        }
-
-        .history-item .h-time {
-            color: #666;
-            font-size: 11px;
-            white-space: nowrap;
-        }
-
-        .history-item .h-link {
-            color: #444;
-            text-decoration: none;
-            font-size: 12px;
-            margin-left: 12px;
-            transition: all 0.2s ease;
-        }
-
-        .history-item .h-link:hover {
-            color: #000;
-        }
-
-        .history-empty {
-            color: #666;
-            font-size: 13px;
-            text-align: center;
-            padding: 16px 0;
-        }
+        .modal-box .btn-close-modal:hover { color: #1a1a1f; background: rgba(200, 200, 210, 0.10); }
 
         .footer {
             text-align: center;
             color: #666;
-            font-size: 13px;
-            padding: 16px 0 4px;
+            font-size: 12px;
+            padding: 14px 0 4px;
         }
 
-        .footer i {
-            color: #555;
-        }
-
-        .footer a {
-            color: #666;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer a:hover {
-            color: #222;
-        }
+        .footer i { color: #555; }
+        .footer a { color: #666; text-decoration: none; transition: color 0.3s ease; }
+        .footer a:hover { color: #222; }
 
         @media (max-width: 768px) {
             body { padding: 16px; }
-            .glass-card { padding: 24px 20px; border-radius: 28px; }
-            .brand h1 { font-size: 24px; }
-            .brand-icon { font-size: 30px; }
-            .limit-badge { padding: 6px 14px; font-size: 12px; }
-            .limit-badge .limit-num { font-size: 15px; min-width: 18px; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .glass-card { padding: 20px 16px; border-radius: 28px; }
+            .brand h1 { font-size: 22px; }
+            .brand-icon { font-size: 28px; }
+            .limit-badge { padding: 5px 12px; font-size: 11px; }
+            .limit-badge .limit-num { font-size: 14px; min-width: 16px; }
+            .tree-root .node-card { padding: 16px 24px; min-width: auto; }
+            .tree-root .node-card .node-title { font-size: 15px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .period-stats { grid-template-columns: repeat(2, 1fr); }
             .types-grid { grid-template-columns: repeat(2, 1fr); }
             .detail-types { grid-template-columns: 1fr; }
             .result-link-row { flex-wrap: wrap; }
             .result-link-row input { width: 100%; }
             .btn-copy { width: 100%; text-align: center; justify-content: center; }
-            .modal-box { padding: 32px 24px; border-radius: 32px; }
-            .stats-section .section-title { font-size: 18px; }
-            .upload-section { gap: 16px; }
-            .owner-contact { padding: 6px 14px; font-size: 12px; }
+            .modal-box { padding: 28px 20px; border-radius: 32px; }
+            .owner-contact { padding: 5px 12px; font-size: 11px; }
+            .tree-branch { grid-template-columns: 1fr; gap: 16px; }
+            .tree-connector .line { height: 20px; }
+            .node-child::before { display: none; }
         }
 
         @media (max-width: 480px) {
-            .glass-card { padding: 18px 14px; border-radius: 20px; }
-            .brand h1 { font-size: 20px; }
-            .brand-left { gap: 10px; }
-            .brand-icon { font-size: 24px; }
-            .limit-badge { padding: 4px 12px; font-size: 11px; gap: 6px; }
-            .limit-badge .limit-num { font-size: 13px; }
-            .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .stat-item .number { font-size: 22px; }
+            .glass-card { padding: 14px 12px; border-radius: 20px; }
+            .brand h1 { font-size: 18px; }
+            .brand-left { gap: 8px; }
+            .brand-icon { font-size: 22px; }
+            .limit-badge { padding: 3px 10px; font-size: 10px; gap: 4px; }
+            .limit-badge .limit-num { font-size: 12px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .stat-item .number { font-size: 20px; }
             .period-stats { grid-template-columns: 1fr 1fr; }
             .types-grid { grid-template-columns: 1fr; }
             .activity-row { grid-template-columns: 1fr; }
-            .dropzone { padding: 28px 16px; min-height: 200px; }
-            .dropzone .icon-wrap { font-size: 38px; }
-            .dropzone .main-text { font-size: 15px; }
-            .btn-browse { padding: 12px 28px; font-size: 14px; }
-            .modal-box h2 { font-size: 20px; }
-            .info-panel { padding: 16px 18px; }
-            .stats-section .section-title { font-size: 16px; }
-            .stats-section .section-title .badge-live { font-size: 9px; padding: 2px 10px; }
-            .owner-contact a { font-size: 11px; }
+            .dropzone { padding: 20px 12px; min-height: 150px; }
+            .dropzone .icon-wrap { font-size: 32px; }
+            .dropzone .main-text { font-size: 14px; }
+            .btn-browse { padding: 10px 24px; font-size: 13px; }
+            .modal-box h2 { font-size: 18px; }
+            .tree-root .node-card { padding: 12px 16px; }
+            .tree-root .node-card .node-title { font-size: 13px; }
+            .tree-root .node-card .node-icon { font-size: 24px; }
         }
 
         ::-webkit-scrollbar { width: 4px; }
@@ -1332,125 +1068,192 @@
             </div>
         </div>
 
-        <!-- ===== UPLOAD SECTION ===== -->
-        <div class="glass-card">
-            <div class="upload-section">
-                <!-- Left: Dropzone -->
-                <div>
-                    <div class="dropzone" id="dropzone">
-                        <span class="icon-wrap"><i class="fas fa-cloud-upload-alt"></i></span>
-                        <div class="main-text">Seret &amp; lepas file di sini</div>
-                        <div class="sub-text">foto · video · semua format didukung</div>
-                        <div class="file-types">
-                            <span><i class="fas fa-image"></i> JPG</span>
-                            <span><i class="fas fa-image"></i> PNG</span>
-                            <span><i class="fas fa-image"></i> WebP</span>
-                            <span><i class="fas fa-video"></i> MP4</span>
-                            <span><i class="fas fa-video"></i> WebM</span>
-                            <span><i class="fas fa-video"></i> MOV</span>
-                            <span><i class="fas fa-plus"></i> lainnya</span>
+        <!-- ===== TATA LETAK SILSILAH (TREE) ===== -->
+        <div class="glass-card tree-layout">
+
+            <!-- ROOT -->
+            <div class="tree-root">
+                <div class="node-card">
+                    <div class="node-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <div class="node-title">Jar Upload</div>
+                    <div class="node-sub">Pusat penyimpanan file</div>
+                </div>
+            </div>
+
+            <!-- Garis penghubung -->
+            <div class="tree-connector">
+                <div class="line"></div>
+            </div>
+
+            <!-- BRANCH (2 cabang utama) -->
+            <div class="tree-branch">
+
+                <!-- CABANG KIRI: Upload -->
+                <div class="branch-col">
+                    <div class="branch-label"><i class="fas fa-upload"></i> Upload File</div>
+
+                    <!-- Child: Dropzone -->
+                    <div class="node-child">
+                        <div class="child-header">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span class="child-title">Dropzone</span>
+                            <span class="child-badge">Drag &amp; Drop</span>
                         </div>
-                        <button class="btn-browse" id="browseBtn">
-                            <i class="fas fa-folder-open"></i> Pilih File
-                        </button>
-                        <input type="file" id="fileInput" accept="image/*,video/*">
+                        <div class="child-body">
+                            <div class="dropzone" id="dropzone">
+                                <span class="icon-wrap"><i class="fas fa-cloud-upload-alt"></i></span>
+                                <div class="main-text">Seret &amp; lepas file di sini</div>
+                                <div class="sub-text">foto · video · semua format didukung</div>
+                                <div class="file-types">
+                                    <span><i class="fas fa-image"></i> JPG</span>
+                                    <span><i class="fas fa-image"></i> PNG</span>
+                                    <span><i class="fas fa-image"></i> WebP</span>
+                                    <span><i class="fas fa-video"></i> MP4</span>
+                                    <span><i class="fas fa-video"></i> WebM</span>
+                                    <span><i class="fas fa-video"></i> MOV</span>
+                                    <span><i class="fas fa-plus"></i> lainnya</span>
+                                </div>
+                                <button class="btn-browse" id="browseBtn">
+                                    <i class="fas fa-folder-open"></i> Pilih File
+                                </button>
+                                <input type="file" id="fileInput" accept="image/*,video/*">
+                            </div>
+
+                            <div class="preview-wrap" id="previewWrap">
+                                <div class="preview-box">
+                                    <div id="previewMedia"></div>
+                                    <div class="file-meta">
+                                        <span id="fileName">-</span>
+                                        <span class="file-type-badge" id="fileTypeBadge">FILE</span>
+                                        <span class="size" id="fileSize">-</span>
+                                    </div>
+                                </div>
+                                <button class="btn-upload" id="uploadBtn">
+                                    <i class="fas fa-rocket"></i> Upload ke CDN
+                                </button>
+
+                                <div class="loading-bar-wrap" id="loadingBarWrap">
+                                    <div class="loading-bar-bg">
+                                        <div class="loading-bar-fill" id="loadingBarFill"></div>
+                                    </div>
+                                    <div class="loading-text" id="loadingText">Mengunggah 0%</div>
+                                </div>
+                            </div>
+
+                            <div class="status-bar" id="statusBar"></div>
+
+                            <div class="result-wrap" id="resultWrap">
+                                <div class="result-card">
+                                    <div class="result-label"><i class="fas fa-link"></i> Link Publik</div>
+                                    <div class="result-link-row">
+                                        <input type="text" id="resultLink" readonly>
+                                        <button class="btn-copy" id="copyBtn"><i class="fas fa-copy"></i> Salin</button>
+                                    </div>
+                                    <div class="result-meta">
+                                        <span><i class="fas fa-file"></i> <span id="resultName">-</span></span>
+                                        <span><i class="fas fa-weight-hanging"></i> <span id="resultSize">-</span></span>
+                                        <span class="mime-badge" id="resultMime">file/*</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="preview-wrap" id="previewWrap">
-                        <div class="preview-box">
-                            <div id="previewMedia"></div>
-                            <div class="file-meta">
-                                <span id="fileName">-</span>
-                                <span class="file-type-badge" id="fileTypeBadge">FILE</span>
-                                <span class="size" id="fileSize">-</span>
-                            </div>
+                    <!-- Child: Riwayat -->
+                    <div class="node-child">
+                        <div class="child-header">
+                            <i class="fas fa-history"></i>
+                            <span class="child-title">Riwayat Upload</span>
+                            <span class="child-badge">Recent</span>
                         </div>
-                        <button class="btn-upload" id="uploadBtn">
-                            <i class="fas fa-rocket"></i> Upload ke CDN
-                        </button>
-
-                        <div class="loading-bar-wrap" id="loadingBarWrap">
-                            <div class="loading-bar-bg">
-                                <div class="loading-bar-fill" id="loadingBarFill"></div>
+                        <div class="child-body">
+                            <div class="history-panel" id="historyPanel" style="margin-top:0; padding:0; border:none; background:transparent;">
+                                <div class="history-header">
+                                    <h4 style="font-size:12px;"><i class="fas fa-list"></i> Daftar</h4>
+                                    <button class="clear-history" id="clearHistory" style="font-size:11px;">Hapus semua</button>
+                                </div>
+                                <div class="history-list" id="historyList">
+                                    <div class="history-empty">Belum ada riwayat upload</div>
+                                </div>
                             </div>
-                            <div class="loading-text" id="loadingText">Mengunggah 0%</div>
-                        </div>
-                    </div>
-
-                    <div class="status-bar" id="statusBar"></div>
-
-                    <div class="result-wrap" id="resultWrap">
-                        <div class="result-card">
-                            <div class="result-label"><i class="fas fa-link"></i> Link Publik</div>
-                            <div class="result-link-row">
-                                <input type="text" id="resultLink" readonly>
-                                <button class="btn-copy" id="copyBtn"><i class="fas fa-copy"></i> Salin</button>
-                            </div>
-                            <div class="result-meta">
-                                <span><i class="fas fa-file"></i> <span id="resultName">-</span></span>
-                                <span><i class="fas fa-weight-hanging"></i> <span id="resultSize">-</span></span>
-                                <span class="mime-badge" id="resultMime">file/*</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="history-panel" id="historyPanel">
-                        <div class="history-header">
-                            <h4><i class="fas fa-history"></i> Riwayat Upload</h4>
-                            <button class="clear-history" id="clearHistory">Hapus semua</button>
-                        </div>
-                        <div class="history-list" id="historyList">
-                            <div class="history-empty">Belum ada riwayat upload</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Info Panel -->
-                <div style="display:flex; flex-direction:column; gap:16px;">
-                    <div class="info-panel">
-                        <div class="label"><i class="fas fa-circle" style="color:#2d7a4a; font-size:10px;"></i> Status CDN</div>
-                        <div class="value" style="color:#2d7a4a;">
-                            <i class="fas fa-check-circle"></i> Online — 99.9% uptime
+                <!-- CABANG KANAN: Informasi & Statistik -->
+                <div class="branch-col">
+                    <div class="branch-label"><i class="fas fa-info-circle"></i> Informasi</div>
+
+                    <!-- Child: Status -->
+                    <div class="node-child">
+                        <div class="child-header">
+                            <i class="fas fa-circle" style="color:#2d7a4a;"></i>
+                            <span class="child-title">Status CDN</span>
+                            <span class="child-badge">Online</span>
                         </div>
-                        <div class="sub"><i class="fas fa-server"></i> Server: Termai CDN v2.4</div>
-                    </div>
-
-                    <div class="info-panel">
-                        <div class="label"><i class="fas fa-clock" style="color:#555;"></i> Update Statistik</div>
-                        <div class="value" id="lastUpdateTime">-</div>
-                        <div class="sub"><i class="fas fa-sync"></i> Otomatis setiap 12 jam</div>
-                    </div>
-
-                    <div class="info-panel highlight">
-                        <div class="label"><i class="fas fa-gem" style="color:#555;"></i> Jar Pro</div>
-                        <div class="value"><i class="fas fa-crown"></i> Limit: <span id="limitDisplay2">15</span> upload/hari</div>
-                        <div class="sub">
-                            <i class="fas fa-arrow-up"></i> 
-                            <button class="btn-follow-small" id="followBtnSmall">
-                                <i class="fab fa-WhatsApp"></i> ikuti Saluran untuk melihat update
-                            </button>
-                            untuk tambah limit jadi 15 (5 menit)
+                        <div class="child-body">
+                            <span class="value-highlight"><i class="fas fa-check-circle"></i> 99.9% uptime</span>
+                            <span style="display:block; font-size:12px; color:#888; margin-top:2px;"><i class="fas fa-server"></i> Server: Termai CDN v2.4</span>
                         </div>
                     </div>
 
-                    <div class="info-panel">
-                        <div class="label"><i class="fas fa-phone" style="color:#555;"></i> Nomor Telepon</div>
-                        <div class="value" style="font-size:14px;">
-                            <a href="https://wa.me/6285134750953" target="_blank" style="color:#444; text-decoration:none;">
-                                <i class="fab fa-whatsapp"></i> 083175975689
-                            </a>
+                    <!-- Child: Limit -->
+                    <div class="node-child">
+                        <div class="child-header">
+                            <i class="fas fa-gem"></i>
+                            <span class="child-title">Jar Pro</span>
+                            <span class="child-badge">Limit</span>
                         </div>
-                        <div class="sub">
-                            <a href="https://whatsapp.com/channel/0029Vb8KUbbIN9isKccARm0c" target="_blank" style="color:#555; text-decoration:none;">
-                                <i class="fas fa-hashtag"></i> Channel WhatsApp
-                            </a>
+                        <div class="child-body">
+                            <span class="value-highlight"><i class="fas fa-crown"></i> <span id="limitDisplay2">15</span> upload/hari</span>
+                            <span style="display:block; font-size:12px; color:#666; margin-top:4px;">
+                                <i class="fas fa-arrow-up"></i>
+                                <button class="btn-follow-small" id="followBtnSmall">
+                                    <i class="fab fa-whatsapp"></i> ikuti Saluran
+                                </button>
+                                untuk tambah limit
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Child: Nomor Telepon -->
+                    <div class="node-child">
+                        <div class="child-header">
+                            <i class="fas fa-phone"></i>
+                            <span class="child-title">Nomor Telepon</span>
+                            <span class="child-badge">Kontak</span>
+                        </div>
+                        <div class="child-body">
+                            <span class="value-highlight">
+                                <a href="https://wa.me/6283175975689" target="_blank" style="color:#1a1a1f; text-decoration:none;">
+                                    <i class="fab fa-whatsapp"></i> 083175975689
+                                </a>
+                            </span>
+                            <span style="display:block; font-size:12px; color:#888; margin-top:2px;">
+                                <a href="https://whatsapp.com/channel/0029Vb8KUbbIN9isKccARm0c" target="_blank" style="color:#555; text-decoration:none;">
+                                    <i class="fas fa-hashtag"></i> Channel WhatsApp
+                                </a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Child: Update Statistik -->
+                    <div class="node-child">
+                        <div class="child-header">
+                            <i class="fas fa-clock"></i>
+                            <span class="child-title">Update Statistik</span>
+                            <span class="child-badge">Otomatis</span>
+                        </div>
+                        <div class="child-body">
+                            <span class="value-highlight" id="lastUpdateTime">-</span>
+                            <span style="display:block; font-size:12px; color:#888; margin-top:2px;"><i class="fas fa-sync"></i> Setiap 12 jam</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ===== STATISTIK CDN ===== -->
+        <!-- ===== STATISTIK ===== -->
         <div class="glass-card stats-section">
             <div class="section-title">
                 <i class="fas fa-chart-pie"></i> TermAI CDN Statistics
@@ -1541,13 +1344,13 @@
         </div>
 
         <div class="footer">
-            <i class="fas fa-crown"></i> Jar · Powered by <a href="#" target="_blank">TermAI CDN</a> · Made with <i class="fas fa-heart" style="color:#b33;"></i> · 
-            <a href="https://wa.me/6285134750953" target="_blank" style="color:#555;"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://whatsapp.com/channel/0029VbDJSXIKAwEqsJbhgA0s" target="_blank" style="color:#555;"><i class="fas fa-hashtag"></i></a>
+            <i class="fas fa-crown"></i> Jar · Powered by <a href="#" target="_blank">TermAI CDN</a> · Made with <i class="fas fa-heart" style="color:#b33;"></i> ·
+            <a href="https://wa.me/6283175975689" target="_blank" style="color:#555;"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://whatsapp.com/channel/0029Vb8KUbbIN9isKccARm0c" target="_blank" style="color:#555;"><i class="fas fa-hashtag"></i></a>
         </div>
     </div>
 
-    <!-- ===== MODAL LIMIT ===== -->
+    <!-- ===== MODAL ===== -->
     <div class="modal-overlay" id="limitModal">
         <div class="modal-box">
             <span class="icon-big"><i class="fas fa-crown"></i></span>
@@ -1557,7 +1360,7 @@
                 <strong style="color:#444;">Ikuti Saluran</strong> untuk mendapatkan limit tambahan!
             </p>
             <button class="btn-follow" id="followBtn">
-                <i class="fab fa-WhatsApp"></i> @Jar
+                <i class="fab fa-whatsapp"></i> @Jar Channel
             </button>
             <div class="bonus-info" id="bonusInfo"></div>
             <br>
@@ -1966,8 +1769,8 @@
                     previewMedia.innerHTML = `<img src="${url}" alt="preview">`;
                 } else {
                     previewMedia.innerHTML = `
-                        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 0;color:#666;">
-                            <i class="fas fa-file" style="font-size:48px;color:#555;margin-bottom:10px;"></i>
+                        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;color:#666;">
+                            <i class="fas fa-file" style="font-size:40px;color:#555;margin-bottom:6px;"></i>
                             <span>${file.name}</span>
                         </div>
                     `;
@@ -2177,7 +1980,7 @@
                 renderStats();
             }, 12 * 60 * 60 * 1000);
 
-            console.log('🚀 Jar loaded!');
+            console.log('🚀 Jar loaded! (Tree layout)');
             console.log('📊 Stats updated:', new Date().toLocaleString());
 
         })();
